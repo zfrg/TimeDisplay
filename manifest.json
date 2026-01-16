@@ -1,15 +1,21 @@
 {
   "short_name": "TimeDisplay",
   "name": "Time Display",
+  "description": "",
   "icons": [
     {
-      "src": "./assets/256.ico",
+      "src": "/assets/16.ico",
+      "sizes": "16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/assets/256.ico",
       "sizes": "256x256",
-      "type": "Image/x-icon"
+      "type": "image/x-icon"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "fullscreen",
-  "theme_color": "white",
-  "background_color": "white"
+  "theme_color": "#fff",
+  "background_color": "#fff"
 }
