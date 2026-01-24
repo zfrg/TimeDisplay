@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="zh-cn">
+<html lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="/style.css" rel="stylesheet"></link>
-    <link rel="manifest" href="/manifest.json" />
     <title>TimeDisplay</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="shortcut icon" href="favicon.ico">
+    <!--<link rel="stylesheet" href="styles.css">-->
+        <style>
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            margin: 0;
+            top: 0;
+            left: 0;
+        }
+        div.time-container {
+            position: relative;
+            top: 0;
+            left: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            background-color: #f4f4f4;
+        }
+        #time {
+            font-size: 12rem;
+            color: #333;
+        }
+        .exit-btn {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            width: 6rem;
+            height: 6rem;
+            background-color: #f8f4e9;
+            border: 2px solid #d4d4d4;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #666;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: none;
+            user-select: none;
+        }
+        
+        .exit-btn:hover {
+            background-color: #f0ebe0;
+            color: #555;
+        }
+        
+        .exit-btn:active {
+            background-color: #e8e2d5;
+            transform: scale(0.999);
+        }
+    </style>
 </head>
 <body>
     <div class="time-container">
         <span id="time"></span>
     </div>
-    <div class="exit-btn" onclick="window.close();">
+    <div class="exit-btn" onclick="window.close()" title="退出">
         <svg xmlns="http://www.w3.org/2000/svg" width="4rem" height="4rem" fill="currentColor" class="bi bi-box-arrow-left" viewBox="0 0 16 16">
             <path fill-rule="evenodd" d="M6 12.5a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5h-8a.5.5 0 0 0-.5.5v2a.5.5 0 0 1-1 0v-2A1.5 1.5 0 0 1 6.5 2h8A1.5 1.5 0 0 1 16 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 5 12.5v-2a.5.5 0 0 1 1 0v2z"/>
             <path fill-rule="evenodd" d="M.146 8.354a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L1.707 7.5H10.5a.5.5 0 0 1 0 1H1.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3z"/>
         </svg>
     </div>
-    <script type="text/javascript" src="/script.js"></script>
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const formattedTime = now.toLocaleTimeString();
+            document.getElementById('time').innerText = `${formattedTime}`;
+        }
+
+        setInterval(updateTime, 0);
+        updateTime(); // 初始时调用一次
+    </script>
+    <script src="app.js"></script>
 </body>
 </html>
