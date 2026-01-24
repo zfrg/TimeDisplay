@@ -1,7 +1,7 @@
 {
-    "name": "TimeDisplay",
+    "name": "Time Display",
     "short_name": "TimeDisplay",
-    "description": "",
+    "description": "A fullscreen time displaying pwa",
     "author": "zfrg",
     "start_url": "/",
     "display": "fullscreen",
